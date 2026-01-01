@@ -1,0 +1,361 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+@keyframes snow {
+  0% {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateY(100vh);
+    opacity: 1;
+  }
+}
+
+.snowflake {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  animation: snow 5s linear infinite;
+}
+
+/* Основа */
+.winter-container {
+  max-width: 500px;
+  margin: 50px auto;
+  padding: 30px;
+  background: linear-gradient(135deg, #0c1e3e 0%, #1a3a5f 100%);
+  border-radius: 0px;
+  box-shadow: 0 10px 30px rgba(0, 40, 100, 0.5);
+  position: relative;
+  overflow: hidden;
+  border: 3px solid #2a8cff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #e6f7ff;
+}
+
+/* Снег фон */
+.winter-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.1) 1px, transparent 2px),
+    radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.1) 1px, transparent 2px),
+    radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.1) 1px, transparent 2px),
+    radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.1) 1px, transparent 2px);
+  background-size: 200px 200px;
+  opacity: 0.3;
+  z-index: 0;
+}
+
+/* Анимация снежинок */
+.snow-animation {
+  position: absolute;
+  top: -10px;
+  left: 0;
+  right: 0;
+  height: 10px;
+  pointer-events: none;
+}
+
+.snowflake {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-10px) rotate(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(500px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Заголовок */
+h2 {
+  text-align: center;
+  color: #7ae2ff;
+  margin-bottom: 30px;
+  font-size: 28px;
+  text-shadow: 0 0 10px rgba(122, 226, 255, 0.5);
+  position: relative;
+  z-index: 1;
+}
+
+h2::after {
+  content: '❄️ ✨ 🎄';
+  display: block;
+  font-size: 20px;
+  margin-top: 10px;
+  opacity: 0.8;
+}
+
+/* Форма */
+.wish-form {
+  position: relative;
+  z-index: 1;
+}
+
+/* Группы полей */
+.input-group {
+  margin-bottom: 25px;
+  position: relative;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #a3d9ff;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+/* Поля ввода */
+.input-group input,
+.input-group textarea {
+  width: 100%;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid #4a9eff;
+  border-radius: 12px;
+  font-size: 16px;
+  color: white;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+  outline: none;
+  border-color: #7ae2ff;
+  box-shadow: 0 0 0 3px rgba(122, 226, 255, 0.2);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.input-group input::placeholder,
+.input-group textarea::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Текстовое поле */
+.input-group textarea {
+  min-height: 120px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+/* Счётчик символов */
+.counter {
+  text-align: right;
+  font-size: 14px;
+  color: #88c9ff;
+  margin-top: 5px;
+  opacity: 0.7;
+}
+
+/* Ошибки */
+.input-group input.error,
+.input-group textarea.error {
+  border-color: #ff6b8b;
+  background: rgba(255, 107, 139, 0.1);
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-5px);
+  }
+
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+.error-text {
+  display: block;
+  color: #ff9eb5;
+  font-size: 14px;
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: rgba(255, 107, 139, 0.1);
+  border-radius: 8px;
+  border-left: 3px solid #ff6b8b;
+}
+
+/* Кнопка отправки */
+.submit-btn {
+  width: 100%;
+  padding: 18px;
+  background: linear-gradient(135deg, #ff6b8b 0%, #ff8e53 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.submit-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(255, 107, 139, 0.3);
+  background: linear-gradient(135deg, #ff8e53 0%, #ff6b8b 100%);
+}
+
+.submit-btn:active {
+  transform: translateY(-1px);
+}
+
+.submit-btn::before {
+  content: '✨';
+  position: absolute;
+  right: 20px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.submit-btn:hover::before {
+  opacity: 1;
+}
+
+/* Сообщение об успехе */
+.success-message {
+  text-align: center;
+  padding: 30px;
+  background: rgba(42, 140, 255, 0.1);
+  border-radius: 15px;
+  border: 2px solid #4a9eff;
+  position: relative;
+  z-index: 1;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 20px rgba(74, 158, 255, 0.3);
+  }
+
+  to {
+    box-shadow: 0 0 30px rgba(122, 226, 255, 0.5);
+  }
+}
+
+.success-message h2 {
+  color: #7ae2ff;
+  margin-bottom: 20px;
+}
+
+.success-message p {
+  margin: 15px 0;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+/* Снеговик */
+.snowman {
+  font-size: 80px;
+  margin: 20px 0;
+  animation: bounce 2s infinite alternate;
+}
+
+@keyframes bounce {
+  from {
+    transform: translateY(0px);
+  }
+
+  to {
+    transform: translateY(-10px);
+  }
+}
+
+.success-message button {
+  margin-top: 20px;
+  padding: 12px 30px;
+  background: rgba(122, 226, 255, 0.2);
+  border: 2px solid #7ae2ff;
+  color: #7ae2ff;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.success-message button:hover {
+  background: rgba(122, 226, 255, 0.3);
+  transform: scale(1.05);
+}
+
+/* Ёлочные шары (декорация) */
+.ornament {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  z-index: 0;
+}
+
+.ornament.red {
+  background: radial-gradient(circle at 30% 30%, #ff6b6b, #c44545);
+  top: 10%;
+  left: 5%;
+}
+
+.ornament.gold {
+  background: radial-gradient(circle at 30% 30%, #ffd93d, #ff9e00);
+  top: 20%;
+  right: 10%;
+}
+
+.ornament.blue {
+  background: radial-gradient(circle at 30% 30%, #6bc5ff, #2a8cff);
+  bottom: 15%;
+  left: 15%;
+}
+
+/* Адаптивность */
+@media (max-width: 600px) {
+  .winter-container {
+    margin: 0px;
+    padding: 20px;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+}
